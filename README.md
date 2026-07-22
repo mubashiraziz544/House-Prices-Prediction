@@ -1,4 +1,6 @@
+
 # House-Prices-Prediction
+
 ## Project Overview
 
 This notebook builds a full regression pipeline to predict the final sale price of residential homes using **79 explanatory variables** describing almost every aspect of a house — size, quality, location, age, garage, basement, and more.
@@ -36,29 +38,21 @@ Each row represents a house sale, with features covering lot size, zoning, build
 
 **Target variable (`SalePrice`) is right-skewed**, so a log transform was applied to make it closer to a normal distribution — this is important since the competition scores on log-scale RMSE.
 
-<p align="center">
-  <img src="images/01_saleprice_distribution.png" width="800"/>
-</p>
+<img width="1389" height="490" alt="01_saleprice_distribution" src="https://github.com/user-attachments/assets/63d5aced-c44b-4685-9fae-c1aa3e9254da" />
+
 
 **Missing values** were analyzed column by column. Most "missing" values didn't mean missing data — they meant the feature simply doesn't exist for that house (e.g. no pool → `PoolQC` is empty).
 
-<p align="center">
-  <img src="images/02_missing_values.png" width="600"/>
-</p>
+<img width="924" height="701" alt="02_missing_values" src="https://github.com/user-attachments/assets/502746df-7be3-4a64-bbe2-236725bccd6d" />
+
 
 **Correlation with `SalePrice`** was checked to identify the strongest numeric predictors (`OverallQual`, `GrLivArea`, `GarageCars`, `TotalBsmtSF`, etc.).
 
-<p align="center">
-  <img src="images/03_correlation_heatmap.png" width="600"/>
-</p>
+<img width="855" height="772" alt="03_correlation_heatmap" src="https://github.com/user-attachments/assets/27763574-e1cb-40ab-a824-4836e068aa4d" />
+
 
 **Outlier detection** revealed two houses with very large living area but unusually low sale price — these were removed before modeling.
 
-<p align="center">
-  <img src="images/04_grlivarea_outliers.png" width="600"/>
-</p>
-
----
 
 ## Data Cleaning & Feature Engineering
 
@@ -96,17 +90,13 @@ All models were evaluated using cross-validated RMSE on the log-transformed targ
 | XGBoost (default) | 0.1179 |
 | **XGBoost (tuned)** | **0.1167 ✅ Best model** |
 
-<p align="center">
-  <img src="images/05_model_comparison.png" width="600"/>
-</p>
+<img width="948" height="547" alt="05_model_comparison" src="https://github.com/user-attachments/assets/e94b464f-8526-4b5e-9cba-ca0ada09cbe9" />
+
 
 The tuned XGBoost model was retrained on the full training set and used to generate the final predictions on the test set (reversing the log transform) for Kaggle submission.
 
-<p align="center">
-  <img src="images/06_predicted_vs_actual.png" width="800"/>
-</p>
+<img width="1389" height="490" alt="06_predicted_vs_actual" src="https://github.com/user-attachments/assets/63d5d87b-efad-4875-95f5-5194f73bcaea" />
 
----
 
 ## Interactive Demo
 
